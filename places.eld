@@ -1,0 +1,2 @@
+;;; -*- coding: utf-8; mode: lisp-data -*-
+(("/Users/zablon/Work/projects/wedding-service/api/" (dired-filename . "/Users/zablon/Work/projects/wedding-service/api/.env")) ("/Users/zablon/Work/projects/wedding-service/" (dired-filename . "/Users/zablon/Work/projects/wedding-service/docker")) ("/Users/zablon/Work/projects/wedding-service/api/app/Controller/AuthController.php" . 134) ("/Users/zablon/.emacs.d/init.el" . 650) ("/Users/zablon/.emacs.d/" (dired-filename . "/Users/zablon/.emacs.d/init.el")) ("/Users/zablon/.emacs.d/elpa/ultra-scroll/ultra-scroll.el" . 2718))

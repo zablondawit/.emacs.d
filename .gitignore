@@ -1,0 +1,46 @@
+eln-cache/
+elpa/
+auto-save-list/
+transient/
+recentf
+savehist
+saveplace
+custom.el
+*.elc
+
+# Emacs backup files
+*~
+*.bak
+\#*\#
+.\#*
+
+# Emacs auto-save files
+auto-save-list/
+
+# Compiled Emacs Lisp
+*.elc
+
+# Packages
+elpa/
+elpy/
+.cask/
+
+# Custom variables and local configuration
+custom.el
+
+# Session and history files
+.emacs.desktop
+.emacs.desktop.lock
+session.*
+
+# Eshell history
+eshell/history
+
+# Org-mode
+.org-id-locations
+*_archive
+
+# Misc
+.DS_Store
+*~
+TAGS
