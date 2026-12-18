@@ -1,0 +1,140 @@
+;;; my-packages.el -*- lexical-binding: t; -*-
+(use-package vertico
+  :ensure t
+  :custom
+  (vertico-count 12)
+  (vertico-cycle t)
+  :bind (:map vertico-map
+              ("C-n" . vertico-next)
+              ("C-p" . vertico-previous))
+  :init
+  (vertico-mode 1))
+
+(use-package orderless
+  :ensure t
+  :custom
+  (completion-styles '(orderless basic))
+  (completion-category-defaults nil)
+  (completion-category-overrides
+   '((file (styles partial-completion))))
+  (Orderless-matching-styles
+   '(orderless-literal
+     orderless-regexp
+     orderless-flex)))
+
+(use-package marginalia
+  :ensure t
+  :init
+  (marginalia-mode 1))
+
+(use-package consult
+  :ensure t
+  :custom
+  (consult-preview-key '(:debounce 0.2 any)))
+
+(use-package savehist
+  :init
+  (savehist-mode 1))
+
+(recentf-mode 1)
+
+;;; EVIL ------------------------------------------
+(defvar evil-mode-buffers nil)
+(use-package evil
+  :init
+  (setq evil-want-integration t
+        evil-want-keybinding nil
+        evil-want-C-u-scroll t
+        evil-want-C-i-jump nil
+        evil-undo-system 'undo-redo)
+  :config
+  (evil-mode 1)
+  ;; visual wrapped lines navigation
+  (define-key evil-normal-state-map
+              (kbd "j") #'evil-next-visual-line)
+  (define-key evil-normal-state-map
+              (kbd "k") #'evil-previous-visual-line))
+
+;; Evil Collection
+(use-package evil-collection
+  :ensure t
+  :after evil
+  :config
+  (evil-collection-init))
+
+;; Evil configuration
+(with-eval-after-load 'evil
+  (setq-default evil-scroll-count 8))
+(with-eval-after-load 'evil
+  (evil-set-leader '(normal visual motion) (kbd "SPC")))
+(evil-define-key 'normal 'global
+  (kbd "<leader>wd") #'delete-window
+  (kbd "<leader>bd") #'kill-current-buffer)
+(evil-define-key '(normal visual motion) 'global
+  (kbd "<leader>ff") #'find-file
+  (kbd "<leader>fb") #'consult-buffer
+  (kbd "<leader>fr") #'consult-recent-file
+  (kbd "<leader>fg") #'consult-ripgrep)
+;;; END-EVIL ------------------------------------------
+
+(use-package ultra-scroll
+  :ensure nil
+  :vc (:url "https://github.com/jdtsmith/ultra-scroll")
+  :init
+  (setq scroll-margin 5
+        scroll-conservatively 101
+        scroll-preserve-screen-position nil)
+  ;;:if (display-graphic-p)
+  :config
+  (ultra-scroll-mode 1))
+
+(use-package avy
+  :ensure t
+  :after evil
+  :custom
+  (avy-timeout-seconds 0.25)
+  (avy-background nil)
+  (avy-all-windows nil)
+  (avy-style 'at-full)
+  (avy-keys '(?a ?s ?d ?f ?g ?h ?j ?k ?l))
+  :config
+  (evil-define-key '(normal visual) 'global
+    ;;(kbd "<leader>s") #'avy-goto-char-timer
+    (kbd "<leader>fsc") #'avy-goto-char-2
+    (kbd "<leader>fsl") #'avy-goto-line
+    (kbd "<leader>fsw") #'avy-goto-word-1
+    (kbd "<leader>fj") #'avy-goto-word-0))
+
+;; Dired
+(use-package dired
+  :ensure nil
+  :custom
+  (dired-listing-switches "-alh")
+  (dired-dwin-target t)
+  (dired-kill-when-opening-new-dired-buffer t)
+  (delete-by-moving-to-trash t)
+  :hook
+  (dired-mode-hook . dired-hide-details-mode)
+  :config
+  (require 'dired-x))
+
+(use-package markdown-ts-mode
+  :ensure nil
+  :mode "\\.md\\'"
+  :custom
+  (markdown-ts-hide-markup t)
+  (markdown-ts-fontify-code-blocks-natively t)
+  (markdown-ts-inline-images t)
+  :hook
+  (markdown-ts-mode . visual-line-mode))
+
+(use-package markdown-ts-appear
+  :ensure t
+  :hook
+  (markdown-ts-mode . markdown-ts-appear-mode)
+  :custom
+  (markdown-ts-appear-link-icon "")
+  (markdown-ts-appear-image-icon "")
+  (markdown-ts-appear-wikilink-icon ""))
+
+(provide 'my-packages)
