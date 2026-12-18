@@ -1,4 +1,17 @@
 ;;; my-packages.el -*- lexical-binding: t; -*-
+(use-package projectile
+  :ensure t
+  :demand t
+  :custom
+  (projectile-project-search-path
+   '("~/Work/" "~/Documents/Obsidian/brain/"))
+  (projectile-completion-system 'default)
+  (projectile-switch-project-action #'projectile-dired)
+  :config
+  (projectile-mode 1)
+  :bind-keymap
+  ("C-c p" . projectile-command-map))
+
 (use-package vertico
   :ensure t
   :custom
@@ -16,8 +29,8 @@
   (completion-styles '(orderless basic))
   (completion-category-defaults nil)
   (completion-category-overrides
-   '((file (styles partial-completion))))
-  (Orderless-matching-styles
+   '((file (styles orderless partial-completion))))
+  (orderless-matching-styles
    '(orderless-literal
      orderless-regexp
      orderless-flex)))
@@ -31,6 +44,12 @@
   :ensure t
   :custom
   (consult-preview-key '(:debounce 0.2 any)))
+
+(with-eval-after-load 'consult
+  (setq consult-project-function
+        (lambda (_)
+          (when (projectile-project-p)
+                 (projectile-project-root)))))
 
 (use-package savehist
   :init
@@ -71,8 +90,9 @@
   (kbd "<leader>wd") #'delete-window
   (kbd "<leader>bd") #'kill-current-buffer)
 (evil-define-key '(normal visual motion) 'global
-  (kbd "<leader>ff") #'find-file
-  (kbd "<leader>fb") #'consult-buffer
+  (kbd "<leader>ff") #'projectile-find-file
+  ;;(kbd "<leader>ff") #'find-file
+  (kbd "<leader>fb") #'projectile-switch-to-buffer
   (kbd "<leader>fr") #'consult-recent-file
   (kbd "<leader>fg") #'consult-ripgrep)
 ;;; END-EVIL ------------------------------------------

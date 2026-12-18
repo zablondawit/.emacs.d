@@ -1,0 +1,2 @@
+;;; -*- coding: utf-8-emacs -*-
+(("/Users/zablon/Documents/Obsidian/brain/cabinate/" ("personal/areas/BS/Foundation 01/11. መንፈስ ቅዱስ.md" 1 1797594408) ("personal/areas/BS/Foundation 01/01. መፀሃፍ ቅዱስ.md" 1 1797593391) ("personal/areas/Emacs/beginning.md" 1 1797593361)) ("/Users/zablon/.emacs.d/" ("lisp/my-commands.el" 1 1797594241) ("init.el" 1 1797592935) ("lisp/my-packages.el" 1 1797593041) ("lisp/my-keybinds.el" 1 1797593235)))

@@ -17,4 +17,12 @@
   (interactive)
   (message "Hello, Font Size"))
 
+(defun my/markdown-padding ()
+  (let ((padding (propertize " " 'display
+                             '(space :width (12)))))
+    (setq-local line-prefix padding
+                wrap-prefix padding)))
+(add-hook 'markdown-mode-hook #'my/markdown-padding)
+(add-hook 'markdown-ts-mode-hook #'my/markdown-padding)
+
 (provide 'my-commands)

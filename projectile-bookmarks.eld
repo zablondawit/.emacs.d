@@ -1,0 +1,2 @@
+;;; -*- coding: utf-8-emacs -*-
+("~/.emacs.d/" "~/Documents/Obsidian/brain/cabinate/" "~/Documents/Obsidian/brain/" "~/Work/zed/" "~/Work/untitled_project/" "~/Work/qebero.dev/" "~/Work/package-build-stats/" "~/Work/mapcn/" "~/Work/learning-pltform/" "~/Work/landing-page/" "~/Work/exfiles/" "~/Work/example-app/" "~/Work/bible-book/" "~/Work/amharic-keyboard/" "~/Work/ai-imagegen/" "~/Work/CodeEdit/")
