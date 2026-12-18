@@ -83,7 +83,14 @@
 (setq backup-directory-alist
       `(("." . ,(expand-file-name "backups/" user-emacs-directory))))
 
-;; custom commands
+;; Keymaps
+;; Global font size changes
+(global-set-key (kbd "C-=") #'global-text-scale-adjust)
+(global-set-key (kbd "C--") #'global-text-scale-adjust)
+(global-set-key (kbd "C-0") #'global-text-scale-adjust)
+(global-set-key (kbd "C-c d") #'global-text-scale-adjust)
+
+;; Custom Commands
 (defun reload-config ()
   "Reload Emacs configuration."
   (interactive)
@@ -107,8 +114,13 @@
   :ensure t
   :custom
   (completion-styles '(orderless basic))
+  (completion-category-defaults nil)
   (completion-category-overrides
-   '((file (styles partial-completion)))))
+   '((file (styles partial-completion))))
+  (Orderless-matching-styles
+   '(orderless-literal
+     orderless-regexp
+     orderless-flex)))
 
 (use-package marginalia
   :ensure t
@@ -142,25 +154,26 @@
   (define-key evil-normal-state-map
               (kbd "k") #'evil-previous-visual-line))
 
-;; Evil configuration
-(evil-set-leader 'normal (kbd "SPC"))
-(evil-define-key 'normal 'global
-  (kbd "<leader>ff") #'find-file
-  (kbd "<leader>fb") #'consult-buffer
-  (kbd "<leader>fr") #'consult-recent-file
-  (kbd "<leader>fg") #'consult-ripgrep
-  (kbd "<leader>wd") #'delete-window
-  (kbd "<leader>bd") #'kill-current-buffer)
-
-(with-eval-after-load 'evil
-  (setq-default evil-scroll-count 8))
-
-;; More Evil integration
+;; Evil Collection
 (use-package evil-collection
   :ensure t
   :after evil
   :config
   (evil-collection-init))
+
+;; Evil configuration
+(with-eval-after-load 'evil
+  (setq-default evil-scroll-count 8))
+(with-eval-after-load 'evil
+  (evil-set-leader '(normal visual motion) (kbd "SPC")))
+(evil-define-key 'normal 'global
+  (kbd "<leader>wd") #'delete-window
+  (kbd "<leader>bd") #'kill-current-buffer)
+(evil-define-key '(normal visual motion) 'global
+  (kbd "<leader>ff") #'find-file
+  (kbd "<leader>fb") #'consult-buffer
+  (kbd "<leader>fr") #'consult-recent-file
+  (kbd "<leader>fg") #'consult-ripgrep)
 
 (use-package ultra-scroll
   :ensure nil
@@ -189,6 +202,19 @@
     (kbd "<leader>fsl") #'avy-goto-line
     (kbd "<leader>fsw") #'avy-goto-word-1
     (kbd "<leader>fj") #'avy-goto-word-0))
+
+;; Dired
+(use-package dired
+  :ensure nil
+  :custom
+  (dired-listing-switches "-alh")
+  (dired-dwin-target t)
+  (dired-kill-when-opening-new-dired-buffer t)
+  (delete-by-moving-to-trash t)
+  :hook
+  (dired-mode-hook . dired-hide-details-mode)
+  :config
+  (require 'dired-x))
 
 (custom-set-variables
  ;; custom-set-variables was added by Custom.
