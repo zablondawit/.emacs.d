@@ -45,3 +45,8 @@ eshell/history
 .DS_Store
 *~
 TAGS
+
+# 3rd-Party Libraries
+vendor/
+projectile-*
+projects.el

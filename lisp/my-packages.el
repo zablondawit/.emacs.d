@@ -10,7 +10,7 @@
   :config
   (projectile-mode 1)
   :bind-keymap
-  ("C-c p" . projectile-command-map))
+  ("<leader>p" . projectile-command-map))
 
 (use-package vertico
   :ensure t
@@ -91,9 +91,9 @@
   (kbd "<leader>bd") #'kill-current-buffer)
 (evil-define-key '(normal visual motion) 'global
   (kbd "<leader>ff") #'projectile-find-file
-  ;;(kbd "<leader>ff") #'find-file
+  (kbd "<leader>N") #'projectile-dired
   (kbd "<leader>fb") #'projectile-switch-to-buffer
-  (kbd "<leader>fr") #'consult-recent-file
+  (kbd "<leader>fr") #'projectile-recentf
   (kbd "<leader>fg") #'consult-ripgrep)
 ;;; END-EVIL ------------------------------------------
 
@@ -156,5 +156,13 @@
   (markdown-ts-appear-link-icon "")
   (markdown-ts-appear-image-icon "")
   (markdown-ts-appear-wikilink-icon ""))
+
+(use-package lolipop-mode
+  :ensure nil
+  :if (and (eq system-type 'darwin)
+           (display-graphic-p))
+  :load-path "vendor/lolipop"
+  :config
+  (lolipop-mode 1))
 
 (provide 'my-packages)

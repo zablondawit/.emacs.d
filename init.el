@@ -29,9 +29,11 @@
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
  '(package-selected-packages
-   '(avy consult evil flash marginalia markdown-ts-appear orderless))
+   '(avy consult evil flash marginalia markdown-ts-appear orderless
+         smear-cursor))
  '(package-vc-selected-packages
-   '((ultra-scroll :url "https://github.com/jdtsmith/ultra-scroll"))))
+   '((smear-cursor :url "https://github.com/conao3/smear-cursor.el")
+     (ultra-scroll :url "https://github.com/jdtsmith/ultra-scroll"))))
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
  ;; If you edit it by hand, you could mess it up, so be careful.
