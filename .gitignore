@@ -48,5 +48,8 @@ TAGS
 
 # 3rd-Party Libraries
 vendor/
-projectile-*
-projects.el
+places
+projectile-bookmarks.eld
+projectile-frecency.eld
+history
+projects

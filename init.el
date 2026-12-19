@@ -1,4 +1,5 @@
 ;;; init.el -*- lexical-binding: t; -*-
+
 (require 'package)
 
 (add-to-list 'package-archives
@@ -15,6 +16,15 @@
 (add-to-list 'load-path
              (expand-file-name "lisp" user-emacs-directory))
 
+(defconst my/macos-p
+  (eq system-type 'darwin))
+(defconst my/linux-p
+  (eq system-type 'gnu/linux))
+(defconst my/chromeos-p
+  (and my/linux-p
+       (file-directory-p "/mnt/chromeos"))
+  "Weather Emacs is running inside ChromeOS.")
+
 ;; Load Modules
 (require 'my-treesitter)
 (require 'my-languages)
@@ -28,9 +38,7 @@
  ;; If you edit it by hand, you could mess it up, so be careful.
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
- '(package-selected-packages
-   '(avy consult evil flash marginalia markdown-ts-appear orderless
-         smear-cursor))
+ '(package-selected-packages nil)
  '(package-vc-selected-packages
    '((smear-cursor :url "https://github.com/conao3/smear-cursor.el")
      (ultra-scroll :url "https://github.com/jdtsmith/ultra-scroll"))))
