@@ -1,4 +1,9 @@
 ;;; my-keymaps.el -*- lexical-binding: t; -*-
+(when my/chromeos-p
+  (global-set-key (kbd "C-=") #'text-scale-increase)
+  (global-set-key (kbd "C--") #'text-scale-decrease)
+  (global-set-key (kbd "C-0") (lambda () (interactive) (text-scale-set 0))))
+
 ;; Global font size changes
 (global-set-key (kbd "C-=") #'global-text-scale-adjust)
 (global-set-key (kbd "C--") #'global-text-scale-adjust)

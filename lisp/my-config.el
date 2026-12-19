@@ -1,5 +1,4 @@
 ;;; my-config.el -*- lexical-binding: t; -*-
-
 ;; Font
 (prefer-coding-system 'utf-8)
 (set-face-attribute 'default nil
@@ -36,6 +35,9 @@
 ;; mode-line
 (dolist (face '(mode-line-active mode-line-inactive))
   (set-face-attribute face nil :height 180))
+(when my/chromeos-p
+  (dolist (face '(mode-line-active mode-line-inactive))
+    (set-face-attribute face nil :height 140)))
 
 (setq scroll-margin 5
       scroll-conservatively 101

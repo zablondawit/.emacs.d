@@ -4,7 +4,11 @@
   :demand t
   :custom
   (projectile-project-search-path
-   '("~/Work/" "~/Documents/Obsidian/brain/"))
+   (cond
+    (my/chromeos-p
+     '("~/Work/" "~/Documents/Obsidian/brain/"))
+    (my/macos-p
+     '("~/Work/" "~/Documents/Obsidian/brain/"))))
   (projectile-completion-system 'default)
   (projectile-switch-project-action #'projectile-dired)
   :config
@@ -95,6 +99,10 @@
   (kbd "<leader>fb") #'projectile-switch-to-buffer
   (kbd "<leader>fr") #'projectile-recentf
   (kbd "<leader>fg") #'consult-ripgrep)
+(with-eval-after-load 'evil
+  (when my/chromeos-p
+    (define-key evil-motion-state-map
+                (kbd "C-u") #'evil-scroll-up)))
 ;;; END-EVIL ------------------------------------------
 
 (use-package ultra-scroll
@@ -138,24 +146,25 @@
   :config
   (require 'dired-x))
 
-(use-package markdown-ts-mode
-  :ensure nil
-  :mode "\\.md\\'"
-  :custom
-  (markdown-ts-hide-markup t)
-  (markdown-ts-fontify-code-blocks-natively t)
-  (markdown-ts-inline-images t)
-  :hook
-  (markdown-ts-mode . visual-line-mode))
+(unless my/chromeos-p
+  (use-package markdown-ts-mode
+               :ensure nil
+               :mode "\\.md\\'"
+               :custom
+               (markdown-ts-hide-markup t)
+               (markdown-ts-fontify-code-blocks-natively t)
+               (markdown-ts-inline-images t)
+               :hook
+               (markdown-ts-mode . visual-line-mode))
 
-(use-package markdown-ts-appear
-  :ensure t
-  :hook
-  (markdown-ts-mode . markdown-ts-appear-mode)
-  :custom
-  (markdown-ts-appear-link-icon "")
-  (markdown-ts-appear-image-icon "")
-  (markdown-ts-appear-wikilink-icon ""))
+  (use-package markdown-ts-appear
+               :ensure t
+               :hook
+               (markdown-ts-mode . markdown-ts-appear-mode)
+               :custom
+               (markdown-ts-appear-link-icon "")
+               (markdown-ts-appear-image-icon "")
+               (markdown-ts-appear-wikilink-icon "")))
 
 (use-package lolipop-mode
   :ensure nil

@@ -1,2 +1,0 @@
-;;; -*- coding: utf-8-emacs -*-
-(("/Users/zablon/.emacs.d/" (".gitignore" 1 1797607653) ("lisp/my-keybinds.el" 2 1797594930) ("lisp/my-packages.el" 7 1797602248) ("init.el" 4 1797602315) ("lisp/my-commands.el" 2 1797598669)) ("/Users/zablon/Documents/Obsidian/brain/cabinate/" ("personal/areas/Emacs/beginning.md" 1 1797593361) ("personal/areas/BS/Foundation 01/01. መፀሃፍ ቅዱስ.md" 1 1797593391) ("personal/areas/BS/Foundation 01/11. መንፈስ ቅዱስ.md" 2 1797594422)) ("/Users/zablon/.emacs.d/vendor/lolipop/" ("lolipop.m" 7 1797602761)))
