@@ -1,4 +1,48 @@
 ;;; my-packages.el -*- lexical-binding: t; -*-
+;;; EVIL ------------------------------------------
+(defvar evil-mode-buffers nil)
+(use-package evil
+  :init
+  (setq evil-want-integration t
+        evil-want-keybinding nil
+        evil-want-C-u-scroll t
+        evil-want-C-i-jump nil
+        evil-undo-system 'undo-redo)
+  :config
+  (evil-mode 1)
+  ;; visual wrapped lines navigation
+  (define-key evil-normal-state-map
+              (kbd "j") #'evil-next-visual-line)
+  (define-key evil-normal-state-map
+              (kbd "k") #'evil-previous-visual-line))
+
+;; Evil Collection
+(use-package evil-collection
+  :ensure t
+  :after evil
+  :config
+  (evil-collection-init))
+
+;; Evil configuration
+(with-eval-after-load 'evil
+  (setq-default evil-scroll-count 8))
+(with-eval-after-load 'evil
+  (evil-set-leader '(normal visual motion) (kbd "SPC")))
+(evil-define-key 'normal 'global
+  (kbd "<leader>wd") #'delete-window
+  (kbd "<leader>bd") #'kill-current-buffer)
+(evil-define-key '(normal visual motion) 'global
+  (kbd "<leader>ff") #'projectile-find-file
+  (kbd "<leader>N") #'projectile-dired
+  (kbd "<leader>fb") #'projectile-switch-to-buffer
+  (kbd "<leader>fr") #'projectile-recentf
+  (kbd "<leader>fg") #'consult-ripgrep)
+(with-eval-after-load 'evil
+  (when my/chromeos-p
+    (define-key evil-motion-state-map
+                (kbd "C-u") #'evil-scroll-up)))
+;;; END-EVIL ------------------------------------------
+
 (use-package projectile
   :ensure t
   :demand t
@@ -12,9 +56,20 @@
   (projectile-completion-system 'default)
   (projectile-switch-project-action #'projectile-dired)
   :config
-  (projectile-mode 1)
-  :bind-keymap
-  ("<leader>p" . projectile-command-map))
+  (projectile-mode 1))
+
+(use-package general
+  :ensure t
+  :config
+  (general-create-definer my/leader-keys
+    :states '(normal visual motion)
+    :keymaps 'override
+    :prefix "SPC")
+
+  (my/leader-keys
+    "p" '(:ignore t :which-key "project")
+    "pp" '(projectile-command-map :which-key "projectile command")
+    "pf" '(project-find-file :which-key "find file")))
 
 (use-package vertico
   :ensure t
@@ -60,50 +115,6 @@
   (savehist-mode 1))
 
 (recentf-mode 1)
-
-;;; EVIL ------------------------------------------
-(defvar evil-mode-buffers nil)
-(use-package evil
-  :init
-  (setq evil-want-integration t
-        evil-want-keybinding nil
-        evil-want-C-u-scroll t
-        evil-want-C-i-jump nil
-        evil-undo-system 'undo-redo)
-  :config
-  (evil-mode 1)
-  ;; visual wrapped lines navigation
-  (define-key evil-normal-state-map
-              (kbd "j") #'evil-next-visual-line)
-  (define-key evil-normal-state-map
-              (kbd "k") #'evil-previous-visual-line))
-
-;; Evil Collection
-(use-package evil-collection
-  :ensure t
-  :after evil
-  :config
-  (evil-collection-init))
-
-;; Evil configuration
-(with-eval-after-load 'evil
-  (setq-default evil-scroll-count 8))
-(with-eval-after-load 'evil
-  (evil-set-leader '(normal visual motion) (kbd "SPC")))
-(evil-define-key 'normal 'global
-  (kbd "<leader>wd") #'delete-window
-  (kbd "<leader>bd") #'kill-current-buffer)
-(evil-define-key '(normal visual motion) 'global
-  (kbd "<leader>ff") #'projectile-find-file
-  (kbd "<leader>N") #'projectile-dired
-  (kbd "<leader>fb") #'projectile-switch-to-buffer
-  (kbd "<leader>fr") #'projectile-recentf
-  (kbd "<leader>fg") #'consult-ripgrep)
-(with-eval-after-load 'evil
-  (when my/chromeos-p
-    (define-key evil-motion-state-map
-                (kbd "C-u") #'evil-scroll-up)))
-;;; END-EVIL ------------------------------------------
 
 (use-package ultra-scroll
   :ensure nil
@@ -165,6 +176,15 @@
                (markdown-ts-appear-link-icon "")
                (markdown-ts-appear-image-icon "")
                (markdown-ts-appear-wikilink-icon "")))
+
+;; (when my/chromeos-p
+;;   (use-package markdown-mode
+;;     :ensure t
+;;     :mode (("\\.md\\" . markdown-mode)
+;;            ("README\\.md\\" . gfm-mode))
+;;     :init
+;;     ;;(setq markdown-fontify-code-blocks-natively nil)
+;;     (setq markdown-hide-markup t)))
 
 (use-package lolipop-mode
   :ensure nil
