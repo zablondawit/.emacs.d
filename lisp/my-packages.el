@@ -177,14 +177,22 @@
                (markdown-ts-appear-image-icon "")
                (markdown-ts-appear-wikilink-icon "")))
 
-;; (when my/chromeos-p
-;;   (use-package markdown-mode
-;;     :ensure t
-;;     :mode (("\\.md\\" . markdown-mode)
-;;            ("README\\.md\\" . gfm-mode))
-;;     :init
-;;     ;;(setq markdown-fontify-code-blocks-natively nil)
-;;     (setq markdown-hide-markup t)))
+(use-package markdown-mode
+  :ensure t
+  :if my/chromeos-p
+  :mode ("\\.md\\'" . markdown-mode)
+        ("\\.markdown\\'" . markdown-mode)
+  :hook (markdown-mode . font-lock-mode)
+  :custom
+  (markdown-fontify-code-blocks-natively t)
+  (markdown-hide-markup t)
+  (markdown-indent-on-enter 'new-item))
+
+(use-package markdown-appear
+  :if my/chromeos-p
+  :ensure nil
+  :vc (:url "https://github.com/mcwitt/markdown-appear")
+  :hook (markdown-mode . markdown-appear-mode))
 
 (use-package lolipop-mode
   :ensure nil

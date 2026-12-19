@@ -39,10 +39,11 @@
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
  '(package-selected-packages
-   '(avy consult evil-collection general marginalia markdown-mode
-         orderless projectile ultra-scroll vertico))
+   '(avy consult evil-collection general marginalia markdown-appear
+         markdown-mode orderless projectile ultra-scroll vertico))
  '(package-vc-selected-packages
-   '((smear-cursor :url "https://github.com/conao3/smear-cursor.el")
+   '((markdown-appear :url "https://github.com/mcwitt/markdown-appear")
+     (smear-cursor :url "https://github.com/conao3/smear-cursor.el")
      (ultra-scroll :url "https://github.com/jdtsmith/ultra-scroll"))))
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
