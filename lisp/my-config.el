@@ -72,4 +72,12 @@
 (setq backup-directory-alist
       `(("." . ,(expand-file-name "backups/" user-emacs-directory))))
 
+;; Continuation Indicator
+(defface my-wrap-indicator
+  '((t :foreground "#aaaaaa"))
+  "Subtle line-wrap indicator.")
+
+(set-fringe-bitmap-face 'left-curly-arrow 'my-wrap-indicator)
+(set-fringe-bitmap-face 'right-curly-arrow 'my-wrap-indicator)
+
 (provide 'my-config)

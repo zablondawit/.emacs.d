@@ -49,6 +49,9 @@ TAGS
 # 3rd-Party Libraries
 vendor/
 places
+places.eld
+projects.eld
+recentf.eld
 projectile-bookmarks.eld
 projectile-frecency.eld
 history

@@ -10,11 +10,24 @@
         evil-undo-system 'undo-redo)
   :config
   (evil-mode 1)
-  ;; visual wrapped lines navigation
+  ;; up/down navigation visual wrapped lines navigation
+  (evil-define-motion my/evil-next-line (count)
+    :type line
+    (if count
+        (evil-next-line count)
+      (evil-next-visual-line 1)))
+
+  (evil-define-motion my/evil-previous-line (count)
+    :type line
+    (if count
+        (evil-previous-line count)
+      (evil-previous-visual-line 1)))
+
   (define-key evil-normal-state-map
-              (kbd "j") #'evil-next-visual-line)
+              (kbd "j") #'my/evil-next-line)
+
   (define-key evil-normal-state-map
-              (kbd "k") #'evil-previous-visual-line))
+              (kbd "k") #'my/evil-previous-line))
 
 ;; Evil Collection
 (use-package evil-collection
