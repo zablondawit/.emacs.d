@@ -27,7 +27,12 @@
               (kbd "j") #'my/evil-next-line)
 
   (define-key evil-normal-state-map
-              (kbd "k") #'my/evil-previous-line))
+              (kbd "k") #'my/evil-previous-line)
+  ;; (evil-set-leader '(insert emacs) (kbd "C-SPC"))
+  )
+
+(with-eval-after-load 'evil
+  (evil-set-leader '(normal visual motion) (kbd "SPC")))
 
 ;; Evil Collection
 (use-package evil-collection
@@ -73,11 +78,14 @@
 
 (use-package general
   :ensure t
+  :after evil
   :config
+  (general-override-mode)
+
   (general-create-definer my/leader-keys
-    :states '(normal visual motion)
+    :states '(normal visual motion insert emacs)
     :keymaps 'override
-    :prefix "SPC")
+    :prefix "<leader>")
 
   (my/leader-keys
     "p" '(:ignore t :which-key "project")

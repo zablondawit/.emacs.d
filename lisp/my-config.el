@@ -8,6 +8,7 @@
   (set-fontset-font t 'ethiopic
                     (font-spec :family "Noto Sans Ethiopic")))
 (setq-default line-spacing 0.15)
+(setq text-scale-mode-step 1.1)
 
 ;; Input --------------------------------
 ;; Set geez-ime as your default input method (toggle with C-\)
