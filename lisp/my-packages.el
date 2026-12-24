@@ -61,6 +61,26 @@
                 (kbd "C-u") #'evil-scroll-up)))
 ;;; END-EVIL ------------------------------------------
 
+(use-package doom-themes
+  :ensure t
+  :custom
+  ;; Global settings (defaults)
+  (doom-themes-enable-bold t)   ; if nil, bold is universally disabled
+  (doom-themes-enable-italic t) ; if nil, italics is universally disabled
+  ;; for treemacs users
+  (doom-themes-treemacs-theme "doom-atom") ; use "doom-colors" for less minimal icon theme
+  :config
+  (load-theme 'doom-one t)
+
+  ;; Enable flashing mode-line on errors
+  (doom-themes-visual-bell-config)
+  ;; Enable custom neotree theme (nerd-icons must be installed!)
+  (doom-themes-neotree-config)
+  ;; or for treemacs users
+  (doom-themes-treemacs-config)
+  ;; Corrects (and improves) org-mode's native fontification.
+  (doom-themes-org-config))
+
 (use-package projectile
   :ensure t
   :demand t
@@ -178,43 +198,145 @@
   :config
   (require 'dired-x))
 
-(unless my/chromeos-p
+;;(unless my/chromeos-p
+(when my/macos-p
   (use-package markdown-ts-mode
-               :ensure nil
-               :mode "\\.md\\'"
-               :custom
-               (markdown-ts-hide-markup t)
-               (markdown-ts-fontify-code-blocks-natively t)
-               (markdown-ts-inline-images t)
-               :hook
-               (markdown-ts-mode . visual-line-mode))
+    :ensure nil
+    :mode "\\.md\\'"
+    :custom
+    (markdown-ts-hide-markup t)
+    (markdown-ts-fontify-code-blocks-natively t)
+    (markdown-ts-inline-images t)
+    :hook
+    (markdown-ts-mode . visual-line-mode))
 
   (use-package markdown-ts-appear
-               :ensure t
-               :hook
-               (markdown-ts-mode . markdown-ts-appear-mode)
-               :custom
-               (markdown-ts-appear-link-icon "")
-               (markdown-ts-appear-image-icon "")
-               (markdown-ts-appear-wikilink-icon "")))
+    :ensure t
+    :hook
+    (markdown-ts-mode . markdown-ts-appear-mode)
+    :custom
+    (markdown-ts-appear-link-icon "")
+    (markdown-ts-appear-image-icon "")
+    (markdown-ts-appear-wikilink-icon ""))
 
-(use-package markdown-mode
-  :ensure t
-  :if my/chromeos-p
-  :mode ("\\.md\\'" . markdown-mode)
-        ("\\.markdown\\'" . markdown-mode)
-  :hook (markdown-mode . font-lock-mode)
-  :custom
-  (markdown-fontify-code-blocks-natively t)
-  (markdown-hide-markup t)
-  (markdown-indent-on-enter 'new-item))
+  ;; spellcheck flyspell-mode
+  (add-hook 'markdown-ts-mode-hook (lambda ()
+                                     (setq-local ispell-skip-region-alist
+                                                 (append ispell-skip-region-alist
+                                                         '(("```" . "```")
+                                                           ("`" . "`"))))
+                                     (flyspell-mode 1)))
 
-(use-package markdown-appear
-  :if my/chromeos-p
-  :ensure nil
-  :vc (:url "https://github.com/mcwitt/markdown-appear")
-  :hook (markdown-mode . markdown-appear-mode))
+  (with-eval-after-load 'markdown-ts-mode
+    (dolist (face '(markdown-ts-code-block
+                    markdown-ts-code-block-markup-hidden
+                    markdown-ts-code-span))
 
+      (when (facep face)
+        (set-face-attribute
+         face nil
+         :family "JetBrains Mono"
+         :foreground "#555555"
+         :background "#eeeeee")))
+
+    (when (facep 'markdown-ts-code-span)
+      (set-face-attribute
+       'markdown-ts-code-span nil
+       :extend nil
+       :box '(:line-width (4 . -1)
+                          :color "#eeeeee"))))
+  
+  ;; Formatting shortcuts
+  (with-eval-after-load 'markdown-ts-mode
+    (evil-define-key '(normal insert visual) markdown-ts-mode-map
+
+      (kbd "C-b")
+      (lambda () (interactive) (markdown-ts-emphasize ?b))
+
+      (kbd "C-i")
+      (lambda () (interactive) (markdown-ts-emphasize ?i))
+
+      (kbd "C-c s")
+      (lambda () (interactive) (markdown-ts-emphasize ?s))
+
+      (kbd "C-c c")
+      (lambda () (interactive) (markdown-ts-emphasize ?c))
+
+      (kbd "C-c SPC")
+      (lambda () (interactive) (markdown-ts-emphasize ?\s)))
+    )
+
+  ;; Continue list
+  (defun my/markdown-ts-return ()
+    "Continue a Markdown list or exit an empty item."
+    (interactive)
+    (let* ((node (treesit-node-at
+                  (save-excursion (back-to-indentation) (point))
+                  'markdown))
+           (in-code
+            (and node
+                 (treesit-parent-until
+                  node
+                  "\\`\\(?:fenced_code_block\\|indented_code_block\\)\\'"
+                  t))))
+      (cond
+       (in-code
+        (markdown-ts-newline))
+
+       ((save-excursion
+          (beginning-of-line)
+          (looking-at-p
+           "[ \t]*\\(?:[-+*]\\|[0-9]+[.)]\\)[ \t]+\\(?:\\[[ xX]\\]\\)?[ \t]*$"))
+        (delete-region (line-beginning-position)
+                       (line-end-position))
+        (newline))
+
+       (t
+        (markdown-ts-insert-list-item)))))
+
+  (with-eval-after-load 'markdown-ts-mode
+    (evil-define-key 'insert markdown-ts-mode-map
+      (kbd "RET") #'my/markdown-ts-return
+      (kbd "M-RET") #'markdown-ts-newline)
+    )
+
+  ;; Differnt size headings
+  (with-eval-after-load 'markdown-ts-mode
+    (dolist (heading '((1 . 1.6)
+                       (2 . 1.4)
+                       (3 . 1.25)
+                       (4 . 1.15)
+                       (5 . 1.05)
+                       (6 . 1.0)))
+      (let ((face (intern
+                   (format "markdown-ts-heading-%d"
+                           (car heading)))))
+        (when (facep face)
+          (set-face-attribute face nil
+                              :height (cdr heading)
+                              :weight 'bold))))
+    ))
+
+;; Markdown mode for the chromebook
+(when my/chromeos-p
+  (use-package markdown-mode
+    :ensure t
+    :if my/chromeos-p
+    :mode ("\\.md\\'" . markdown-mode)
+    ("\\.markdown\\'" . markdown-mode)
+    :hook (markdown-mode . font-lock-mode)
+    :custom
+    (markdown-fontify-code-blocks-natively t)
+    (markdown-hide-markup t)
+    (markdown-indent-on-enter 'new-item))
+
+  (use-package markdown-appear
+    :if my/chromeos-p
+    :ensure nil
+    :vc (:url "https://github.com/mcwitt/markdown-appear")
+    :hook (markdown-mode . markdown-appear-mode)))
+
+;; Cursor Animation
 (use-package lolipop-mode
   :ensure nil
   :if (and (eq system-type 'darwin)
@@ -222,5 +344,23 @@
   :load-path "vendor/lolipop"
   :config
   (lolipop-mode 1))
+
+(use-package doom-modeline
+  :ensure t
+  :custom
+  (doom-modeline-height 25)
+  (doom-modeline-bar-width 3)
+  (doom-modeline-icon t)
+  (doom-modeline-major-mode-icon nil)
+  (doom-modeline-major-mode-color-icon nil)
+  (doom-modeline-buffer-file-name-style 'relative-to-project)
+  (doom-modeline-project-detection 'projectile)
+  (doom-modeline-minor-modes nil)
+  (doom-modeline-buffer-encoding nil)
+  (doom-modeline-modal-icon t)
+  (doom-modeline-vcs-max-length 20)
+  (doom-modeline-word-count nil)
+  :init
+  (doom-modeline-mode 1))
 
 (provide 'my-packages)

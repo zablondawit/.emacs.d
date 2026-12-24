@@ -17,6 +17,9 @@
 (global-set-key (kbd "C-c r") #'projectile-recentf)
 (global-set-key (kbd "C-c d") #'dired-jump)
 
+;; Avy
+(global-set-key (kbd "C-c j") #'avy-goto-word-0)
+
 ;; IME Keymaps
 (global-set-key (kbd "C-\\") #'toggle-input-method)
 
