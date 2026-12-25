@@ -300,8 +300,23 @@
       (kbd "M-RET") #'markdown-ts-newline)
     )
 
-  ;; Differnt size headings
+  ;; Emacs 31 assumes ATX headings end in a newline and skips their last
+  ;; character when applying the heading face.
+  (defun my/markdown-ts-fontify-final-heading-char (node &rest _)
+    "Apply the heading face to the last character of NODE at end of buffer."
+    (let ((end (treesit-node-end node)))
+      (when (and (= end (point-max))
+                 (not (eq (char-before end) ?\n)))
+        (let* ((marker (treesit-node-child node 0))
+               (level (cl-count ?# (treesit-node-text marker t)))
+               (face (intern (format "markdown-ts-heading-%d" level))))
+          (unless (memq face (ensure-list (get-text-property (1- end) 'face)))
+            (font-lock-append-text-property (1- end) end 'face face))))))
+
+  ;; Different heading sizes
   (with-eval-after-load 'markdown-ts-mode
+    (advice-add 'markdown-ts--fontify-atx-heading :after
+                #'my/markdown-ts-fontify-final-heading-char)
     (dolist (heading '((1 . 1.6)
                        (2 . 1.4)
                        (3 . 1.25)
